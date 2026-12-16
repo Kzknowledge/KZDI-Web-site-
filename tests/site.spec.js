@@ -40,3 +40,25 @@ test("mobile viewport loads and navigation works without CSP violations", async 
   await page.locator('#mobileMenu a[href="#connect"]').click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
+
+
+test("mobile layouts fit narrow phone viewports without horizontal scrolling", async ({ page }) => {
+  for (const width of [320, 360, 375, 390, 414, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(baseURL, { waitUntil: "networkidle" });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+      offenders: [...document.querySelectorAll("body *")]
+        .filter(el => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && (r.left < -1 || r.right > document.documentElement.clientWidth + 1);
+        })
+        .slice(0, 8)
+        .map(el => ({ tag: el.tagName, id: el.id, className: String(el.className).slice(0, 100), left: Math.round(el.getBoundingClientRect().left), right: Math.round(el.getBoundingClientRect().right) }))
+    }));
+    expect(dimensions.document, `document overflows at ${width}px: ${JSON.stringify(dimensions.offenders)}`).toBeLessThanOrEqual(dimensions.viewport + 1);
+    expect(dimensions.body, `body overflows at ${width}px`).toBeLessThanOrEqual(dimensions.viewport + 1);
+  }
+});
