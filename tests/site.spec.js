@@ -37,6 +37,6 @@ test("mobile viewport loads and navigation works without CSP violations", async 
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#mobileMenu")).toBeVisible();
-  await page.locator("#mobileMenu a[href="#connect"]').click();
+  await page.locator('#mobileMenu a[href="#connect"]').click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
