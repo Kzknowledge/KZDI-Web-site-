@@ -91,3 +91,11 @@ h1, h2, h3, h4, p, a, span { overflow-wrap: anywhere; }
 @media (max-width: 380px) {
   .hero-title { font-size: clamp(1.85rem, 8.2vw, 2.45rem); }
 }
+
+
+/* Navigation must start closed, including after browser back/forward cache restores. */
+.mobile-menu { display: none !important; }
+.mobile-menu.open { display: block !important; }
+@media (min-width: 768px) {
+  .mobile-menu { display: none !important; }
+}
