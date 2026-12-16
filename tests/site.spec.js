@@ -33,12 +33,19 @@ test("desktop viewport loads without CSP violations", async ({ page }) => {
 test("mobile viewport loads and navigation works without CSP violations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await runSmokeTest(page, "mobile");
+  await expect(page.locator("#mobileMenu")).toBeHidden();
+  await expect(page.locator("#mobileMenu")).toHaveAttribute("inert", "");
   const toggle = page.locator("#mobileMenuToggle");
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#mobileMenu")).toBeVisible();
+  await expect(page.locator("#mobileMenu")).not.toHaveAttribute("inert", "");
   await page.locator('#mobileMenu a[href="#connect"]').click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#mobileMenu")).toBeHidden();
+  await expect(page.locator("#mobileMenu")).toHaveAttribute("inert", "");
+  const focusableCount = await page.locator("#mobileMenu a:visible").count();
+  expect(focusableCount, "closed navigation must not expose focusable links").toBe(0);
 });
 
 
