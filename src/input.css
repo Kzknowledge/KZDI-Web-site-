@@ -64,3 +64,30 @@ h1, h2, h3, h4, p, a, span { overflow-wrap: anywhere; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions > a { width: 100%; }
 }
+
+
+/* Screenshot-driven mobile hero correction: prevent oversized, clipped headline text. */
+@media (max-width: 767px) {
+  main > section:first-child .max-w-7xl,
+  main > section:first-child .grid,
+  main > section:first-child .reveal { min-width: 0; width: 100%; max-width: 100%; }
+  .hero-title {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: clamp(2rem, 8vw, 3.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.055em;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .hero-title .gradient {
+    display: block;
+    margin-top: 0.45rem;
+  }
+  .hero-title + p { max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .hero-title { font-size: clamp(1.85rem, 8.2vw, 2.45rem); }
+}
