@@ -99,3 +99,12 @@ h1, h2, h3, h4, p, a, span { overflow-wrap: anywhere; }
 @media (min-width: 768px) {
   .mobile-menu { display: none !important; }
 }
+
+
+/* Stable system typography: avoid late web-font swaps resizing the hero heading. */
+body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.mono, .linkedin-url { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.hero-title { text-wrap: balance; }
+@media (max-width: 767px) {
+  .hero-title { line-height: 1.04; }
+}
