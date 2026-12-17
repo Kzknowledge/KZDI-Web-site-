@@ -108,3 +108,22 @@ body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
 @media (max-width: 767px) {
   .hero-title { line-height: 1.04; }
 }
+
+
+/* Mobile rendering budget: preserve the glass aesthetic with cheaper compositing. */
+@media (max-width: 767px) {
+  .glass, #nav, #mobileMenu {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .geo .blur-3xl {
+    filter: blur(24px);
+  }
+  .reveal {
+    transform: none;
+    transition: opacity .35s ease;
+  }
+  .card, .evidence-media img {
+    transition-duration: .2s;
+  }
+}
