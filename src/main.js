@@ -1,6 +1,6 @@
-import { createIcons, Menu, BookOpen, Brain, Rocket, Award, BrainCircuit, Trophy, Bot, Code2, Languages, TrendingUp, LayoutDashboard, Users, Network, FileText, Linkedin, Mail, Twitter, Youtube, Music2 } from "lucide";
+import { createIcons, Menu, BookOpen, Brain, Rocket, Award, BrainCircuit, Trophy, Bot, Code2, Languages, TrendingUp, LayoutDashboard, Users, Network, FileText, Linkedin, Mail, Twitter, Youtube, Music2, MessageCircle } from "lucide";
 
-const iconSet = { Menu, BookOpen, Brain, Rocket, Award, BrainCircuit, Trophy, Bot, Code2, Languages, TrendingUp, LayoutDashboard, Users, Network, FileText, Linkedin, Mail, Twitter, Youtube, Music2 };
+const iconSet = { Menu, BookOpen, Brain, Rocket, Award, BrainCircuit, Trophy, Bot, Code2, Languages, TrendingUp, LayoutDashboard, Users, Network, FileText, Linkedin, Mail, Twitter, Youtube, Music2, MessageCircle };
 
 // Lucide 0.468.0 createIcons() has no per-element "root" option.
 // It queries the whole document, so invoke it only once rather than once per icon.
