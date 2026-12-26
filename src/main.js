@@ -2,65 +2,16 @@ import { createIcons, Menu, BookOpen, Brain, Rocket, Award, BrainCircuit, Trophy
 
 const iconSet = { Menu, BookOpen, Brain, Rocket, Award, BrainCircuit, Trophy, Bot, Code2, Languages, TrendingUp, LayoutDashboard, Users, Network, FileText, Linkedin, Mail, Twitter, Youtube, Music2 };
 
-// Hydrate icons in small idle-time units instead of replacing every SVG in a
-// newly visible section in one long synchronous task.
-const pendingIconRoots = [];
-const queuedIcons = new WeakSet();
-let iconWorkScheduled = false;
-const hydrateOneIcon = () => {
-  const icon = pendingIconRoots.shift();
-  if (!icon?.isConnected || !icon.hasAttribute('data-lucide')) return;
-  createIcons({ icons: iconSet, root: icon });
-};
-const scheduleIconWork = () => {
-  if (iconWorkScheduled || pendingIconRoots.length === 0) return;
-  iconWorkScheduled = true;
-  const run = deadline => {
-    iconWorkScheduled = false;
-    let count = 0;
-    while (pendingIconRoots.length && count < 2 && (!deadline || deadline.timeRemaining() > 5)) {
-      hydrateOneIcon();
-      count += 1;
-    }
-    if (pendingIconRoots.length) scheduleIconWork();
-  };
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(run, { timeout: 900 });
-  } else {
-    window.requestAnimationFrame(() => run(null));
-  }
-};
-const queueIcons = root => {
-  if (!root) return;
-  root.querySelectorAll('[data-lucide]').forEach(icon => {
-    if (!queuedIcons.has(icon)) {
-      queuedIcons.add(icon);
-      pendingIconRoots.push(icon);
-    }
-  });
-  scheduleIconWork();
+// Lucide 0.468.0 createIcons() has no per-element "root" option.
+// It queries the whole document, so invoke it only once rather than once per icon.
+const hydrateIconsOnce = () => {
+  createIcons({ icons: iconSet });
 };
 
-const navRoot = document.getElementById('nav');
-const heroRoot = document.querySelector('main > section:first-child');
-queueIcons(navRoot);
-queueIcons(heroRoot);
-
-if ('IntersectionObserver' in window) {
-  const iconObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        queueIcons(entry.target);
-        iconObserver.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '160px 0px' });
-
-  document.querySelectorAll('main section').forEach(section => {
-    if (section !== heroRoot && section.querySelector('[data-lucide]')) iconObserver.observe(section);
-  });
+if ('requestIdleCallback' in window) {
+  window.requestIdleCallback(hydrateIconsOnce, { timeout: 900 });
 } else {
-  document.querySelectorAll('main section').forEach(queueIcons);
+  window.setTimeout(hydrateIconsOnce, 0);
 }
 
 const revealItems = document.querySelectorAll('.reveal');
